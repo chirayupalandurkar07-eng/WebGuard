@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebGuard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo-wrap" aria-hidden="true">
+          <svg class="logo" viewBox="0 0 64 64" fill="none">
+            <rect x="8" y="8" width="48" height="48" rx="16" stroke="currentColor" stroke-width="4"/>
+            <path d="M22 32L29 39L43 24" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>WebGuard</h1>
+          <p>Explainable malicious URL analysis</p>
+        </div>
+      </div>
+      <div class="nav-badge">Portfolio Project</div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="kicker">Phishing triage, made readable</span>
+        <h2>Check suspicious URLs with a verdict you can actually understand.</h2>
+        <p>WebGuard evaluates malicious-link patterns and translates them into a clear risk score, flagged indicators, and next-step guidance for non-expert users.</p>
+        <div class="hero-actions">
+          <a href="#scanner" class="btn btn-primary">Analyze a link</a>
+          <span class="meta">Built for recruiter-ready cybersecurity proof</span>
+        </div>
+      </div>
+      <aside class="hero-panel">
+        <div class="mini-card threat-card">
+          <span>Risk index</span>
+          <strong>74</strong>
+          <p>Suspicious keywords, deceptive branding, long redirect-style path</p>
+        </div>
+        <div class="mini-grid">
+          <div class="mini-card">
+            <span>Explainers</span>
+            <strong>5</strong>
+          </div>
+          <div class="mini-card">
+            <span>Decision</span>
+            <strong>Block</strong>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="scanner" class="card scanner">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Scanner</p>
+          <h3>Paste a suspicious URL</h3>
+        </div>
+        <div class="status-pill">Rules-first analysis</div>
+      </div>
+      <label for="urlInput" class="sr-only">URL to analyze</label>
+      <div class="scan-row">
+        <input id="urlInput" type="text" placeholder="https://example.com/login/verify-account" />
+        <button id="scanBtn" class="btn btn-primary">Analyze</button>
+      </div>
+      <p class="helper">Try: http://paypal-login-secure-update.example.xyz/verify</p>
+    </section>
+
+    <section id="results" class="card results hidden">
+      <div class="result-header">
+        <div>
+          <p class="eyebrow">Risk verdict</p>
+          <h3 id="verdict">Suspicious</h3>
+        </div>
+        <div class="score-box" id="scoreBox">
+          <span>Risk score</span>
+          <strong id="score">0</strong>
+        </div>
+      </div>
+
+      <div class="results-grid">
+        <article class="panel">
+          <h4>Why it was flagged</h4>
+          <ul id="reasons"></ul>
+        </article>
+        <article class="panel">
+          <h4>Recommended next step</h4>
+          <p id="nextStep"></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lower-grid">
+      <section class="card history">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Activity</p>
+            <h3>Recent scans</h3>
+          </div>
+        </div>
+        <ul id="historyList" class="history-list">
+          <li>No scans yet.</li>
+        </ul>
+      </section>
+
+      <section class="card indicators">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Heuristics</p>
+            <h3>What WebGuard checks</h3>
+          </div>
+        </div>
+        <div class="chip-wrap">
+          <span class="chip">Long URLs</span>
+          <span class="chip">IP-based hosts</span>
+          <span class="chip">Suspicious TLDs</span>
+          <span class="chip">Keyword bait</span>
+          <span class="chip">URL shorteners</span>
+          <span class="chip">Brand impersonation</span>
+          <span class="chip">Many subdomains</span>
+          <span class="chip">HTTP links</span>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
